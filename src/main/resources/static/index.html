@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AI Contract Review</title>
+</head>
+
+<body style="font-family: Arial; padding: 40px;">
+
+    <h2>AI Contract Review Assistant</h2>
+
+    <input type="file" id="fileInput" />
+    <button onclick="upload()">Upload & Analyze</button>
+
+    <h3>Result:</h3>
+    <pre id="result"></pre>
+
+    <script>
+        function upload() {
+
+            let file = document.getElementById("fileInput").files[0];
+
+            let formData = new FormData();
+            formData.append("file", file);
+
+            fetch("/contracts/upload", {
+                method: "POST",
+                body: formData
+            })
+                .then(res => res.json())
+                .then(data => {
+                    document.getElementById("result").textContent =
+                        JSON.stringify(data, null, 2);
+                })
+                .catch(err => alert("Error: " + err));
+        }
+    </script>
+
+</body>
+
+</html>
